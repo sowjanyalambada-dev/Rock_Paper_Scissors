@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Rock Paper Scissors</h1>
+        <p class="subtitle">Play against the computer!</p>
+
+        <div class="name-section">
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+            <button onclick="setName()">Start Game</button>
+        </div>
+
+        <h2 id="welcome">Welcome, Player!</h2>
+
+        <div class="scoreboard">
+
+            <div class="score">
+                <h3>You</h3>
+                <p id="humanScore">0</p>
+            </div>
+
+            <div class="score">
+                <h3>Computer</h3>
+                <p id="computerScore">0</p>
+            </div>
+
+            <div class="score">
+                <h3>Draws</h3>
+                <p id="drawScore">0</p>
+            </div>
+
+        </div>
+
+        <h2>Choose Your Move</h2>
+
+        <div class="choices">
+
+            <button onclick="playGame('Rock')">
+                Rock
+            </button>
+
+            <button onclick="playGame('Paper')">
+                Paper
+            </button>
+
+            <button onclick="playGame('Scissors')">
+                Scissors
+            </button>
+
+        </div>
+
+        <div class="result-box">
+
+            <h2>Game Result</h2>
+
+            <p id="humanChoice">Your choice: -</p>
+            <p id="computerChoice">Computer choice: -</p>
+
+            <h2 id="result">Make your first move!</h2>
+
+        </div>
+
+        <button class="reset-button" onclick="resetGame()">
+            Reset Game
+        </button>
+
+        <p class="footer">Developed using Python OOP</p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

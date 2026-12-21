@@ -1,0 +1,172 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef0ff;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #4936a5;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.name-section {
+    margin: 20px 0;
+}
+
+input {
+    padding: 12px;
+    width: 55%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #5946bd;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
+}
+
+button:hover {
+    background: #38258f;
+}
+
+#playerName {
+    max-width: 220px;
+}
+
+#welcome {
+    color: #333;
+    margin: 20px 0;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.score {
+    background: #f0edff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 30%;
+}
+
+.score h3 {
+    color: #4936a5;
+    font-size: 16px;
+}
+
+.score p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.choices {
+    margin: 25px 0;
+}
+
+.choices button {
+    min-width: 110px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.result-box {
+    background: #f5f5ff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.result-box h2 {
+    color: #4936a5;
+    margin-bottom: 15px;
+}
+
+.result-box p {
+    margin: 12px 0;
+    color: #444;
+}
+
+#result {
+    margin-top: 20px;
+    color: #218838;
+}
+
+.reset-button {
+    background: #e04b4b;
+    margin-top: 25px;
+}
+
+.reset-button:hover {
+    background: #bd2929;
+}
+
+.footer {
+    color: #777;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .scoreboard {
+        gap: 7px;
+    }
+
+    .score {
+        padding: 12px 5px;
+    }
+
+    .score h3 {
+        font-size: 12px;
+    }
+
+    .score p {
+        font-size: 24px;
+    }
+
+    .choices button {
+        width: 90%;
+    }
+
+    input {
+        width: 100%;
+    }
+}
