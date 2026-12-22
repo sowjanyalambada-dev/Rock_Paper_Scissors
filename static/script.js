@@ -1,129 +1,135 @@
 
-function setName() {
+let playerScore = 0;
+let computerScore = 0;
+let drawScore = 0;
+let roundCount = 0;
+let busy = false;
 
-    let name = document.getElementById("playerName").value.trim();
+const emojis = {
+    rock: "✊",
+    paper: "✋",
+    scissors: "✌️"
+};
 
-    if (name === "") {
-        alert("Please enter your name");
-        return;
-    }
+async function playGame(choice) {
 
-    fetch("/set_name", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ name: name })
-    })
-    .then(response => response.json())
-    .then(data => {
+    if (busy) return;
 
-        if (data.error) {
-            alert(data.error);
-            return;
+    busy = true;
+
+    document.getElementById("error").textContent = "";
+
+    try {
+
+        const response = await fetch("/play", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                choice: choice
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Game error");
         }
 
-        document.getElementById("welcome").innerText =
-            "Welcome, " + data.name + "!";
+        roundCount++;
 
-        document.getElementById("playerName").value = "";
+        document.getElementById("playerChoice").textContent =
+            emojis[data.player];
 
-    })
-    .catch(error => {
-        alert("Something went wrong. Please try again.");
-    });
-}
+        document.getElementById("computerChoice").textContent =
+            emojis[data.computer];
 
+        document.getElementById("playerName").textContent =
+            data.player;
 
-function playGame(choice) {
+        document.getElementById("computerName").textContent =
+            data.computer;
 
-    fetch("/play", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ choice: choice })
-    })
+        document.getElementById("round").textContent =
+            "ROUND " + roundCount;
 
-    .then(response => response.json())
+        const resultText = document.getElementById("resultText");
+        const resultHint = document.getElementById("resultHint");
 
-    .then(data => {
+        if (data.result === "win") {
 
-        if (data.error) {
-            alert(data.error);
-            return;
-        }
+            playerScore++;
 
-        document.getElementById("humanChoice").innerText =
-            "Your choice: " + data.human;
+            resultText.textContent = "🎉 YOU WIN!";
+            resultHint.textContent =
+                "Amazing! You defeated the computer.";
 
-        document.getElementById("computerChoice").innerText =
-            "Computer choice: " + data.computer;
+        } else if (data.result === "lose") {
 
-        document.getElementById("humanScore").innerText =
-            data.human_score;
+            computerScore++;
 
-        document.getElementById("computerScore").innerText =
-            data.computer_score;
-
-        document.getElementById("drawScore").innerText =
-            data.draws;
-
-        let playerName = document.getElementById("welcome").innerText
-            .replace("Welcome, ", "")
-            .replace("!", "");
-
-        if (data.winner === "Draw") {
-
-            document.getElementById("result").innerText =
-                "It's a Draw!";
-
-        } else if (data.winner === "Computer") {
-
-            document.getElementById("result").innerText =
-                "Computer Wins!";
+            resultText.textContent = "🤖 COMPUTER WINS!";
+            resultHint.textContent =
+                "Good try! Try another round.";
 
         } else {
 
-            document.getElementById("result").innerText =
-                playerName + " Wins!";
+            drawScore++;
+
+            resultText.textContent = "🤝 IT'S A DRAW!";
+            resultHint.textContent =
+                "Both selected the same move.";
 
         }
 
-    })
+        document.getElementById("playerScore").textContent =
+            playerScore;
 
-    .catch(error => {
-        alert("Unable to connect to the game. Please restart the server.");
-    });
+        document.getElementById("computerScore").textContent =
+            computerScore;
+
+        document.getElementById("drawScore").textContent =
+            drawScore;
+
+    } catch (error) {
+
+        document.getElementById("error").textContent =
+            error.message + " Please check your Flask server.";
+
+    } finally {
+
+        busy = false;
+
+    }
 }
 
 
 function resetGame() {
 
-    fetch("/reset", {
-        method: "POST"
-    })
+    playerScore = 0;
+    computerScore = 0;
+    drawScore = 0;
+    roundCount = 0;
 
-    .then(response => response.json())
+    document.getElementById("playerScore").textContent = "0";
+    document.getElementById("computerScore").textContent = "0";
+    document.getElementById("drawScore").textContent = "0";
 
-    .then(data => {
+    document.getElementById("playerChoice").textContent = "❔";
+    document.getElementById("computerChoice").textContent = "❔";
 
-        document.getElementById("humanScore").innerText = "0";
-        document.getElementById("computerScore").innerText = "0";
-        document.getElementById("drawScore").innerText = "0";
+    document.getElementById("playerName").textContent = "Waiting...";
+    document.getElementById("computerName").textContent = "Waiting...";
 
-        document.getElementById("humanChoice").innerText =
-            "Your choice: -";
+    document.getElementById("resultText").textContent =
+        "Ready to Play?";
 
-        document.getElementById("computerChoice").innerText =
-            "Computer choice: -";
+    document.getElementById("resultHint").textContent =
+        "Choose your move below!";
 
-        document.getElementById("result").innerText =
-            "Game reset! Make your move.";
+    document.getElementById("round").textContent = "ROUND 0";
 
-    })
+    document.getElementById("error").textContent = "";
 
-    .catch(error => {
-        alert("Unable to reset the game.");
-    });
 }
